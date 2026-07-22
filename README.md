@@ -1,4 +1,4 @@
-# Personalize AI Assistant
+# Letstalk Master
 
 > Turn your AI-assistant history into durable, auditable, personalized behavior.
 
@@ -7,7 +7,7 @@
 [![Privacy First](https://img.shields.io/badge/Privacy-First-059669?style=for-the-badge)](#privacy-first)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](./LICENSE)
 
-**Personalize AI Assistant** is a Codex skill for people who use AI coding/research assistants every day and want those assistants to remember *how they actually work*.
+**Letstalk Master** is a Codex skill for people who use AI coding/research assistants every day and want those assistants to remember *how they actually work*. The installable skill name remains `personalize-ai-assistant`, while the project brand is **Letstalk Master**.
 
 Instead of manually rewriting `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or other assistant instructions from scratch, this skill helps an agent inspect usage patterns, collect evidence, and safely package long-term preferences into the right configuration layer.
 
@@ -54,7 +54,7 @@ This skill guides an AI assistant through a structured personalization workflow:
 Clone the repository into your Codex skills directory:
 
 ```bash
-git clone https://github.com/stannum2/personalize-ai-assistant.git ~/.codex/skills/personalize-ai-assistant
+git clone https://github.com/stannum2/letstalk-master.git ~/.codex/skills/personalize-ai-assistant
 ```
 
 Then invoke it in Codex:
@@ -98,7 +98,7 @@ The bundled detection script reports candidate paths and file metadata. It does 
 ## Repository Structure
 
 ```text
-personalize-ai-assistant/
+letstalk-master/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
