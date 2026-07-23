@@ -39,16 +39,16 @@ When translating preferences across Codex, Claude Code, Cursor, Gemini, or simil
 ```markdown
 ## Personalized Collaboration Rules
 
-- Default to Chinese for ordinary conversation and status updates; use English for English deliverables.
-- Read provided files/logs/docs before giving conclusions.
-- For benchmark metrics, state denominator, pass definition, exclusions, and no-valid-result handling.
-- Preserve originals and create edited copies for documents, PPTs, and generated reports unless asked otherwise.
+- Use the user's requested language for deliverables, summaries, and status updates.
+- Inspect approved files, configs, or examples before editing persistent instructions.
+- State scope, assumptions, and validation steps when adding durable rules.
+- Ask before destructive commands, broad rewrites, or changes outside the requested target.
 ```
 
 ## Risk Checks
 
 - **Overfitting**: A rule based on one task may harm future tasks.
-- **Privacy**: History-derived rules can accidentally reveal sensitive content.
+- **Privacy**: Rules derived from private data can accidentally reveal sensitive content.
 - **Scope leak**: Project-specific rules in global config can create wrong defaults elsewhere.
 - **Config conflict**: New rules may contradict existing assistant or project instructions.
 - **Staleness**: Product-specific config paths and behavior may change; prefer local discovery.
