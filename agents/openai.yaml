@@ -1,4 +1,4 @@
 interface:
   display_name: "Personalize AI Assistant"
-  short_description: "Turns usage history into durable assistant preferences"
-  default_prompt: "Use $personalize-ai-assistant to analyze my recent AI-assistant usage and update my personalization config safely."
+  short_description: "Builds privacy-first assistant preference configs"
+  default_prompt: "Use $personalize-ai-assistant to review the preferences I provide and update my assistant config safely."
