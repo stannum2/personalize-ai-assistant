@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Detect local AI-assistant personalization surfaces.
 
-The script reports candidate config/history/skill locations without reading
-sensitive contents. It is intended as a first-pass map for a Codex agent.
+The script reports candidate config and skill locations without reading file
+contents. It is intended as a first-pass map for a Codex agent.
 """
 
 import argparse
@@ -67,10 +67,8 @@ def main() -> None:
         path_info(home / ".codex" / "AGENTS.md", "instruction_file", "codex", "user"),
         path_info(home / ".codex" / "config.toml", "runtime_config", "codex", "user"),
         path_info(home / ".codex" / "skills", "skills_dir", "codex", "user"),
-        path_info(home / ".codex" / "session_index.jsonl", "history_index", "codex", "user"),
         path_info(home / ".claude" / "CLAUDE.md", "instruction_file", "claude-code", "user"),
         path_info(home / ".claude" / "settings.json", "runtime_config", "claude-code", "user"),
-        path_info(home / ".claude" / "history.jsonl", "history_index", "claude-code", "user"),
         path_info(home / ".claude" / "skills", "skills_dir", "claude-code", "user"),
         path_info(home / ".cursor" / "rules", "rules_dir", "cursor", "user"),
         path_info(home / ".gemini" / "GEMINI.md", "instruction_file", "gemini", "user"),
