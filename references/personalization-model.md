@@ -2,24 +2,24 @@
 
 ## Purpose
 
-Use this reference when converting user history into persistent assistant behavior. The output should be grounded, reversible, and useful across future tasks.
+Use this reference when converting explicit user preferences and approved local artifacts into persistent assistant behavior. The output should be grounded, reversible, and useful across future tasks.
 
 ## Signal Types
 
 | Signal | Strength | Examples | Notes |
 |---|---:|---|---|
-| Direct instruction | Very high | "默认中文", "直接改文件", "不要只给建议" | Preserve unless unsafe or contradicted later. |
-| Repeated correction | High | User repeatedly changes metric denominators or task definitions | Encode the underlying preference, not only the exact correction. |
-| Repeated workflow | High | Always asks for CSV/Markdown reports after log analysis | Convert into a default workflow rule. |
-| Artifact pattern | Medium | Frequent PPT notes, Lark docs, benchmark summaries | Useful for choosing tools and output shapes. |
-| Tone/style preference | Medium | Prefers concise academic rewrites, concrete numbers | Keep rules actionable and not personality-heavy. |
+| Direct instruction | Very high | "Ask before destructive changes" or "Keep final summaries concise" | Preserve unless unsafe or contradicted later. |
+| User-provided example | High | A pasted before/after answer showing the desired structure | Encode the underlying preference, not only surface wording. |
+| Approved workflow | High | A checklist the user explicitly asks to reuse | Convert into a scoped default workflow rule. |
+| Existing config | Medium | A project `AGENTS.md` defines build and test commands | Preserve local conventions and avoid duplication. |
+| Style preference | Medium | A requested tone, format, or level of detail | Keep rules actionable and not personality-heavy. |
 | Single event | Low | One isolated request | Do not persist unless the user explicitly says it is a long-term preference. |
 
 ## Confidence Labels
 
 - **Must**: Explicit user instruction or safety-critical constraint.
-- **High**: Repeated across at least three tasks or corrected by the user more than once.
-- **Medium**: Repeated twice or strongly implied by a cluster of related artifacts.
+- **High**: Explicitly marked reusable by the user or strongly supported by approved artifacts.
+- **Medium**: Supported by an existing config file or a small set of related approved examples.
 - **Low**: Plausible but based on a single task; report as observation, do not persist by default.
 
 ## Evidence Ledger Format
@@ -28,15 +28,15 @@ Use a compact table before editing persistent config:
 
 | Candidate rule | Evidence | Confidence | Destination | Risk |
 |---|---|---|---|---|
-| Default to Chinese for status and final summaries | Many user tasks and follow-ups in Chinese | High | Global AGENTS.md | Low |
-| Always create CSV for every analysis | Some log-analysis tasks requested CSV | Medium | Project or task-specific rule | Could overproduce artifacts |
+| Ask before destructive repository operations | User supplied as a standing preference | Must | Global AGENTS.md | Low |
+| Create a reusable release checklist skill | User provided a checklist and asked to package it | High | Custom skill | Could become too broad |
 
 ## Rule-Writing Template
 
 Good persistent rules are imperative, observable, and scoped:
 
 ```markdown
-- When analyzing benchmark logs, state the denominator, pass definition, excluded cases, and no-valid-result handling before giving the final metric.
+- When editing code, inspect existing project conventions before adding new patterns.
 ```
 
 Avoid rules that are vague, flattering, or hard to verify:
@@ -48,9 +48,9 @@ Avoid rules that are vague, flattering, or hard to verify:
 ## What To Persist
 
 - Communication defaults: language, brevity, update cadence, directness.
-- Workflow defaults: read files first, create derived reports, preserve originals, verify artifacts.
-- Domain defaults: common research area, benchmark style, preferred tools.
-- Quality gates: citations, validation, metric口径, package integrity, visual checks.
+- Workflow defaults: inspect approved files first, preserve originals, verify artifacts, ask before broad rewrites.
+- Tool defaults: preferred local commands, config locations, or validation steps.
+- Quality gates: citations, validation, package integrity, visual checks, review criteria.
 - Negative preferences: words, formats, or behaviors the user explicitly rejects.
 
 ## What Not To Persist
@@ -64,7 +64,7 @@ Avoid rules that are vague, flattering, or hard to verify:
 ## Packaging Patterns
 
 - **Global config rule**: stable assistant-wide behavior.
-- **Project config rule**: repo-specific build, test, writing, or benchmark conventions.
+- **Project config rule**: repo-specific build, test, writing, or review conventions.
 - **Skill reference**: detailed but conditional knowledge that should not live in the main instruction file.
 - **Skill script**: repeated deterministic inspection, conversion, or report generation.
 - **No edit**: useful observation with weak confidence.
